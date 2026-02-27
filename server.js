@@ -1,0 +1,22 @@
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+let sensorData = {
+  temperature: 0,
+  humidity: 0
+};
+
+app.post("/update", (req, res) => {
+  sensorData = req.body;
+  res.send("Data received");
+});
+
+app.get("/data", (req, res) => {
+  res.json(sensorData);
+});
+
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
+});
